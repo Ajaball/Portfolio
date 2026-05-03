@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيرة عايض الحارثي | ملف الإنجاز</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#14b8a6', // Teal
+                        secondary: '#0f766e',
+                        dark: '#1e293b', // Slate 800
+                        light: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+        
+        /* Smooth transitions */
+        .section-fade {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Active Nav Link Marker */
+        .nav-link.active {
+            color: #14b8a6;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #14b8a6;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Header / Navigation (يظهر في جميع الصفحات) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Name / Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl">
+                        م
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-dark">منيرة عايض الحارثي</h1>
+                        <p class="text-xs text-slate-500">الوسائط المتعددة وتقنيات الويب</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse">
+                    <button onclick="switchTab('home')" class="nav-link active text-slate-600 hover:text-primary transition px-3 py-2 text-sm font-semibold" data-target="home">الرئيسية</button>
+                    <button onclick="switchTab('qualifications')" class="nav-link text-slate-600 hover:text-primary transition px-3 py-2 text-sm font-semibold" data-target="qualifications">المؤهلات العلمية</button>
+                    <button onclick="switchTab('achievements')" class="nav-link text-slate-600 hover:text-primary transition px-3 py-2 text-sm font-semibold" data-target="achievements">أهم الإنجازات</button>
+                    <button onclick="switchTab('contact')" class="nav-link text-slate-600 hover:text-primary transition px-3 py-2 text-sm font-semibold" data-target="contact">اتصل بي</button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-500 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg rounded-b-lg">
+                <button onclick="switchTab('home'); closeMobileMenu()" class="nav-link active block w-full text-right px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary" data-target="home">الرئيسية</button>
+                <button onclick="switchTab('qualifications'); closeMobileMenu()" class="nav-link block w-full text-right px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary" data-target="qualifications">المؤهلات العلمية</button>
+                <button onclick="switchTab('achievements'); closeMobileMenu()" class="nav-link block w-full text-right px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary" data-target="achievements">أهم الإنجازات</button>
+                <button onclick="switchTab('contact'); closeMobileMenu()" class="nav-link block w-full text-right px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary" data-target="contact">اتصل بي</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+        <section id="home" class="content-section section-fade block">
+            <div class="bg-white rounded-2xl shadow-sm p-8 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- About Me -->
+                    <div>
+                        <h2 class="text-sm font-bold text-primary tracking-wider mb-2">مرحباً بك في موقعي الشخصي</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-dark mb-6 leading-tight">أنا منيرة الحارثي،<br>متخصصة في <span class="text-primary">الوسائط المتعددة وتقنيات الويب</span></h3>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold text-slate-800 mb-3 border-r-4 border-primary pr-3">من أنا؟</h4>
+                            <p class="text-slate-600 leading-relaxed text-justify">
+                                طالبة طموحة في قسم الحاسب وتقنية المعلومات، تخصص الوسائط المتعددة وتقنيات الويب (دبلوم). شغوفة بتصميم واجهات المستخدم الجذابة، تطوير مواقع الويب التفاعلية، وإنتاج المحتوى الرقمي المبتكر. أسعى دائماً لتطوير مهاراتي ومواكبة أحدث التقنيات في عالم التصميم والبرمجة لتقديم حلول إبداعية متكاملة.
+                            </p>
+                        </div>
+
+                        <button onclick="switchTab('achievements')" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition shadow-md hover:shadow-lg flex items-center gap-2">
+                            <span>استعراض أعمالي</span>
+                            <i class="fas fa-arrow-left text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-xl border border-slate-100 relative overflow-hidden">
+                        <!-- Decorative circle -->
+                        <div class="absolute -top-10 -left-10 w-32 h-32 bg-primary opacity-10 rounded-full"></div>
+                        
+                        <h4 class="text-xl font-bold text-slate-800 mb-6 border-r-4 border-primary pr-3">المهارات الشخصية والتقنية</h4>
+                        
+                        <div class="space-y-6 relative z-10">
+                            <!-- Technical Skills -->
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-500 mb-3"><i class="fas fa-laptop-code ml-2"></i>المهارات التقنية</h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-md text-sm font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">تصميم وتطوير الويب (HTML/CSS)</span>
+                                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-md text-sm font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">تصميم واجهات المستخدم (UI/UX)</span>
+                                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-md text-sm font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">برامج التصميم (Photoshop / Illustrator)</span>
+                                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-md text-sm font-medium shadow-sm hover:border-primary hover:text-primary transition cursor-default">إدارة المحتوى</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Soft Skills -->
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-500 mb-3"><i class="fas fa-users ml-2"></i>المهارات الشخصية</h5>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-teal-50 text-secondary px-3 py-1.5 rounded-md text-sm font-medium">العمل ضمن فريق</span>
+                                    <span class="bg-teal-50 text-secondary px-3 py-1.5 rounded-md text-sm font-medium">حل المشكلات</span>
+                                    <span class="bg-teal-50 text-secondary px-3 py-1.5 rounded-md text-sm font-medium">التعلم المستمر</span>
+                                    <span class="bg-teal-50 text-secondary px-3 py-1.5 rounded-md text-sm font-medium">إدارة الوقت</span>
+                                    <span class="bg-teal-50 text-secondary px-3 py-1.5 rounded-md text-sm font-medium">التفكير الإبداعي</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. صفحة المؤهلات العلمية ==================== -->
+        <section id="qualifications" class="content-section section-fade hidden">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-bold text-dark mb-2">المؤهلات العلمية</h2>
+                <p class="text-slate-500">مسيرتي التعليمية والتدريبية</p>
+                <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- التعليم -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-t-primary">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-teal-50 text-primary flex items-center justify-center text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark">التعليم</h3>
+                    </div>
+                    <div class="relative border-r-2 border-slate-200 pr-6 space-y-6">
+                        <div class="relative">
+                            <span class="absolute -right-[29px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-white"></span>
+                            <h4 class="font-bold text-slate-800">دبلوم الوسائط المتعددة وتقنيات الويب</h4>
+                            <p class="text-primary text-sm font-semibold mb-1">الكلية التقنية | قسم الحاسب وتقنية المعلومات</p>
+                            <p class="text-slate-500 text-sm">الفصل التدريبي الثاني 1447هـ</p>
+                            <p class="text-slate-600 text-sm mt-2">دراسة متعمقة في مجالات تصميم وبرمجة الويب، الرسوميات، وإنتاج الوسائط المتعددة الحديثة.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -right-[29px] top-1 w-3 h-3 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                            <h4 class="font-bold text-slate-800">الثانوية العامة</h4>
+                            <p class="text-slate-500 text-sm">المسار العلمي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الدورات التدريبية -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-t-blue-500">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-xl">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark">الدورات التدريبية</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="p-4 bg-slate-50 rounded-lg border border-slate-100 hover:shadow-md transition">
+                            <h4 class="font-bold text-slate-800 text-sm">موضوعات مختارة في الوسائط المتعددة</h4>
+                            <p class="text-slate-500 text-xs mt-1">الكلية التقنية - 1447هـ</p>
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg border border-slate-100 hover:shadow-md transition">
+                            <h4 class="font-bold text-slate-800 text-sm">أساسيات تصميم واجهات المستخدم (UI)</h4>
+                            <p class="text-slate-500 text-xs mt-1">منصة إدراك / دروب</p>
+                        </li>
+                        <li class="p-4 bg-slate-50 rounded-lg border border-slate-100 hover:shadow-md transition">
+                            <h4 class="font-bold text-slate-800 text-sm">مقدمة في لغات الويب (HTML & CSS)</h4>
+                            <p class="text-slate-500 text-xs mt-1">تدريب ذاتي عبر الإنترنت</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- الخبرات العملية -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-t-purple-500">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center text-xl">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark">الخبرات العملية</h3>
+                    </div>
+                    <div class="flex flex-col items-center justify-center h-48 text-center bg-slate-50 rounded-lg border border-dashed border-slate-300 p-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-slate-300 mb-3 shadow-sm">
+                            <i class="fas fa-seedling text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-700">مرحلة البناء والتدريب</h4>
+                        <p class="text-slate-500 text-sm mt-2">حالياً أقوم ببناء خبرتي من خلال المشاريع الأكاديمية والتطبيق العملي المستمر خلال فترة الدبلوم استعداداً لسوق العمل.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 3. صفحة أهم الإنجازات ==================== -->
+        <section id="achievements" class="content-section section-fade hidden">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-dark mb-2">أهم الإنجازات والمشاريع</h2>
+                <p class="text-slate-500">مجموعة من أبرز الأعمال التي قمت بتنفيذها خلال المقررات</p>
+                <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-gradient-to-br from-teal-400 to-blue-500 relative flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-laptop-code text-white text-5xl opacity-80 group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-primary bg-teal-50 px-2 py-1 rounded mb-3 inline-block">مقرر موضوعات مختارة</span>
+                        <h3 class="font-bold text-xl text-dark mb-2">موقع شخصي (Portfolio)</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">تصميم وبرمجة موقع إلكتروني شخصي متكامل يعرض السيرة الذاتية والمشاريع باستخدام تقنيات الويب الحديثة وتصميم متجاوب.</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 relative flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-bezier-curve text-white text-5xl opacity-80 group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded mb-3 inline-block">مقرر الرسوميات</span>
+                        <h3 class="font-bold text-xl text-dark mb-2">تصميم هوية بصرية</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">إنتاج وتصميم شعار وهوية بصرية كاملة لمشروع تجاري افتراضي باستخدام برنامج Adobe Illustrator وتنسيق الألوان.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 relative flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-photo-video text-white text-5xl opacity-80 group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded mb-3 inline-block">مقرر الوسائط المتعددة</span>
+                        <h3 class="font-bold text-xl text-dark mb-2">تعديل ودمج الصور</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-2">تطبيق مهارات متقدمة في برنامج Photoshop لدمج الصور، تعديل الألوان، وإنتاج بوستر إعلاني احترافي.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 4. صفحة اتصل بي ==================== -->
+        <section id="contact" class="content-section section-fade hidden">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-dark mb-2">يسعدني تواصلك</h2>
+                <p class="text-slate-500">يمكنك التواصل معي عبر القنوات التالية</p>
+                <div class="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col md:flex-row">
+                
+                <!-- Contact Info -->
+                <div class="bg-primary text-white p-8 md:p-12 md:w-2/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">معلومات الاتصال</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div dir="ltr" class="text-right flex-grow">
+                                    <p class="text-teal-100 text-sm">رقم التواصل</p>
+                                    <p class="font-semibold text-lg tracking-wider">+966 53 706 7602</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <p class="text-teal-100 text-sm">البريد الإلكتروني</p>
+                                    <p class="font-semibold" style="word-break: break-all;">Munira.Harthi@example.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="text-teal-100 mb-4 text-sm font-semibold">مواقع التواصل الاجتماعي:</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-colors text-lg">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-colors text-lg">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-colors text-lg">
+                                <i class="fab fa-behance"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Form (لا يرسل بيانات حقيقية، فقط للتصميم الاحترافي) -->
+                <div class="p-8 md:p-12 md:w-3/5">
+                    <h3 class="text-2xl font-bold text-dark mb-6">أرسل رسالة</h3>
+                    <form onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح!');" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">الاسم الكريم</label>
+                                <input type="text" placeholder="اكتب اسمك هنا" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">البريد الإلكتروني</label>
+                                <input type="email" placeholder="example@mail.com" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition text-left" dir="ltr" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">عنوان الرسالة</label>
+                            <input type="text" placeholder="موضوع الرسالة" class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">نص الرسالة</label>
+                            <textarea rows="4" placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition resize-none" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-dark hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-lg transition shadow-md">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">
+                &copy; 1447هـ - تم تصميم هذا الموقع بواسطة <span class="font-bold text-primary">منيرة عايض الحارثي</span> كمتطلب لمقرر موضوعات مختارة.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Tab Switching and Mobile Menu -->
+    <script>
+        // Function to switch between sections
+        function switchTab(targetId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            // 2. Show the target section
+            const targetSection = document.getElementById(targetId);
+            if(targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+            }
+
+            // 3. Update active state on Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Function to close mobile menu after clicking a link
+        function closeMobileMenu() {
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
